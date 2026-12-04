@@ -1,0 +1,20 @@
+---
+import '../styles/global.css';
+interface Props { title: string }
+const { title } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Explore DDT and chemical dumping in the Southern California Bight through an interactive map." />
+    <title>{title}</title>
+    <link rel="icon" href="data:," />
+    <meta name="color-scheme" content="light dark" />
+  </head>
+  <body>
+    <a class="skip-link" href="#content-pane">Skip to map</a>
+    <slot />
+  </body>
+</html>

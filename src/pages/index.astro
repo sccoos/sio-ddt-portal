@@ -1,0 +1,15 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import NavigationPane from '../components/NavigationPane.astro';
+import ContentPane from '../components/ContentPane.astro';
+import MapPane from '../components/MapPane.astro';
+import { pageTitle } from '../data/navigation';
+---
+<SiteLayout title={pageTitle}>
+  <div class="site-shell">
+    <NavigationPane />
+    <ContentPane>
+      <MapPane />
+    </ContentPane>
+  </div>
+</SiteLayout>

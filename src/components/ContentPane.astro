@@ -1,0 +1,18 @@
+---
+import { navigationTabs } from '../data/navigation';
+import SubtabContentLayer from './SubtabContentLayer.astro';
+import FloatingSubtabs from './FloatingSubtabs.astro';
+---
+<main
+  id="content-pane"
+  class="content-pane"
+  data-map-state="full"
+  role="tabpanel"
+  aria-labelledby={navigationTabs[0] ? `tab-${navigationTabs[0].id}` : undefined}
+  aria-label={navigationTabs.length ? undefined : 'Regional content'}
+  tabindex="0"
+>
+  <slot />
+  <SubtabContentLayer />
+  <FloatingSubtabs />
+</main>

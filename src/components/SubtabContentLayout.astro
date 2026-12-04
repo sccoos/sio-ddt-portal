@@ -1,0 +1,14 @@
+---
+interface Props {
+  tabName: string;
+}
+const { tabName } = Astro.props;
+---
+<article class="subtab-content-layout">
+  <header class="subtab-content-header">
+    <h2>{tabName}</h2>
+  </header>
+  <div class="subtab-content-body">
+    <slot />
+  </div>
+</article>

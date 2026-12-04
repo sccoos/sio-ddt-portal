@@ -1,0 +1,24 @@
+---
+import { navigationTabs } from '../data/navigation';
+import { subtabContents } from '../data/subtab-content';
+import SubtabContentLayout from './SubtabContentLayout.astro';
+---
+<div class="subtab-content-layer">
+  {navigationTabs.flatMap((tab) => (tab.subtabs ?? []).map((subtab) => {
+    const Content = subtabContents[subtab.content];
+    return (
+      <section
+        id={`content-${tab.id}-${subtab.id}`}
+        class="subtab-content-panel"
+        data-subtab-content={subtab.id}
+        data-content-topic={tab.id}
+        aria-label={`${tab.label}: ${subtab.label}`}
+        hidden
+      >
+        <SubtabContentLayout tabName={tab.label}>
+          <Content />
+        </SubtabContentLayout>
+      </section>
+    );
+  }))}
+</div>

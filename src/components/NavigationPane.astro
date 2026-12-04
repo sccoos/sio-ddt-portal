@@ -1,0 +1,30 @@
+---
+import { navigationTabs, pageTitle } from '../data/navigation';
+---
+<aside class="navigation-pane" aria-labelledby="site-title">
+  <header class="title-box">
+    <h1 id="site-title">{pageTitle}</h1>
+  </header>
+  <nav class="topic-navigation" aria-label="Topics">
+    <div class="topic-tabs" role="tablist" aria-label="Map topics" aria-orientation="vertical">
+      {navigationTabs.map((tab, index) => (
+        <button
+          type="button"
+          id={`tab-${tab.id}`}
+          class:list={['topic-tab hs-tab-active:font-semibold', { active: index === 0 }]}
+          role="tab"
+          aria-selected={index === 0 ? 'true' : 'false'}
+          aria-controls="content-pane"
+          tabindex={index === 0 ? 0 : -1}
+          data-hs-tab="#content-pane"
+          data-topic={tab.id}
+        >
+          {tab.label}
+        </button>
+      ))}
+    </div>
+  </nav>
+</aside>
+<script>
+  import '../scripts/navigation';
+</script>

@@ -1,0 +1,22 @@
+---
+import MapDescription from '../content/map-description.mdx';
+---
+<div class="map-layer">
+  <div id="regional-map" class="map-canvas" aria-label="Interactive map of San Pedro Basin" aria-describedby="map-description" aria-busy="true"></div>
+  <div class="map-message" data-map-status role="status">
+    <p data-map-message>Loading map…</p>
+    <button type="button" class="retry-button" data-map-retry hidden>Retry</button>
+  </div>
+  <button type="button" class="map-restore-button" data-map-restore aria-label="Expand map and close subtab content" title="Expand map" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <path d="M8 3H3v5m0-5 6 6M16 3h5v5m0-5-6 6M3 16v5h5m-5 0 6-6m12 1v5h-5m5 0-6-6" />
+    </svg>
+  </button>
+  <div id="map-description" class="sr-only"><MapDescription /></div>
+  <noscript>
+    <div class="map-message">Enable JavaScript to explore the interactive map. San Pedro Basin lies between the Southern California mainland and Santa Catalina Island.</div>
+  </noscript>
+</div>
+<script>
+  import '../scripts/map';
+</script>
