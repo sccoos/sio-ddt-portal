@@ -1,0 +1,59 @@
+{
+  "dataset_label": "Disposal Sites 14 SCCWRP 1973 (source filename)",
+  "source_directory": "data/source/disposal-sites-sccwrp-1973",
+  "source_files": {
+    "Disposal_Sites_14_SCCWRP_1973.cpg": {
+      "sha256": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824"
+    },
+    "Disposal_Sites_14_SCCWRP_1973.dbf": {
+      "sha256": "dd5ffd36c8ea5ed3042babdd509d0951cf2224aad2e9069455dbecc2474ccec4"
+    },
+    "Disposal_Sites_14_SCCWRP_1973.prj": {
+      "sha256": "a02a27b1d1982c8516d83398e85a3c8b1aef1713c13ef4d84d7bde17430c07c4"
+    },
+    "Disposal_Sites_14_SCCWRP_1973.sbn": {
+      "sha256": "f04019a86502142eca031ece63e494e0fb98d346abfd27362d2c5c89eba8a6ea"
+    },
+    "Disposal_Sites_14_SCCWRP_1973.sbx": {
+      "sha256": "cbb241270a44a5191325d985e33dc046912bc164bfd0b0f3c72f633e1c4b78fa"
+    },
+    "Disposal_Sites_14_SCCWRP_1973.shp": {
+      "sha256": "2fd3fea74cb961636a287d603b4ee888c25498bcaf2f2428c7913c191d3ce440"
+    },
+    "Disposal_Sites_14_SCCWRP_1973.shp.xml": {
+      "sha256": "f4c91becbda9a354c313ae7bca7ab1f29c6bcf0b5fde1ccd8f557d667acc8eda"
+    },
+    "Disposal_Sites_14_SCCWRP_1973.shx": {
+      "sha256": "615af3194be0a573b225205dfffec080669177d0af264690d6919419e6c92c7f"
+    }
+  },
+  "source_crs": "EPSG:4326",
+  "output_crs": "EPSG:4326",
+  "crs_inferred": false,
+  "feature_count": 14,
+  "geometry_type": "Polygon",
+  "bounds_west_south_east_north": [
+    -119.68240063633638,
+    31.396520909552496,
+    -117.22111760129272,
+    33.75901101298204
+  ],
+  "coordinate_count": 2240,
+  "geometry_treatment": "All polygon boundaries and rings retained; no simplification or coordinate swapping.",
+  "attribute_note": "Source Latitude values resemble longitudes and Longitude values resemble latitudes. Original names and values are preserved; these fields are not used to position the polygons.",
+  "display": {
+    "scope": "Always present on the map, independently of topic/subtab selection",
+    "interaction": "None",
+    "fill_color": "#ffffff",
+    "fill_opacity": 0.08,
+    "outline_color": "#ffffff",
+    "outline_opacity": 0.9,
+    "outline_width_pixels": 1.25,
+    "label": "Site {Site_Numbe}",
+    "label_color": "#ffffff",
+    "label_size_pixels": 13,
+    "label_halo_color": "#17303e",
+    "label_halo_width_pixels": 1.25,
+    "map_attribution": "Basemap attribution only; dataset provenance retained in this metadata."
+  }
+}

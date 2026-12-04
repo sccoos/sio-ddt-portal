@@ -1,4 +1,5 @@
 ---
+import { researchEfforts } from '../data/research-efforts';
 import { navigationTabs } from '../data/navigation';
 import { subtabContents } from '../data/subtab-content';
 import SubtabContentLayout from './SubtabContentLayout.astro';
@@ -6,6 +7,7 @@ import SubtabContentLayout from './SubtabContentLayout.astro';
 <div class="subtab-content-layer">
   {navigationTabs.flatMap((tab) => (tab.subtabs ?? []).map((subtab) => {
     const Content = subtabContents[subtab.content];
+    const research = researchEfforts[subtab.id];
     return (
       <section
         id={`content-${tab.id}-${subtab.id}`}
@@ -15,7 +17,11 @@ import SubtabContentLayout from './SubtabContentLayout.astro';
         aria-label={`${tab.label}: ${subtab.label}`}
         hidden
       >
-        <SubtabContentLayout tabName={tab.label}>
+        <SubtabContentLayout
+          parentCategory={tab.label}
+          title={research.title}
+          researchers={research.researchers}
+        >
           <Content />
         </SubtabContentLayout>
       </section>

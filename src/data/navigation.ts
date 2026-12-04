@@ -30,6 +30,7 @@ export const pageTitle = 'DDT & Chemical Dumping in the Southern California Bigh
 
 /** Edit this list to add, remove, rename, or reorder the navigation tabs. */
 export const navigationTabs: readonly NavigationTab[] = [
+  { id: 'overview', label: 'Overview' },
   {
     id: 'surveying-site-analysis',
     label: 'Surveying & Site Analysis',
@@ -57,4 +58,5 @@ export const navigationTabs: readonly NavigationTab[] = [
       'ecosystem-seafood-safety'
     ]),
   },
+  { id: 'additional-resources', label: 'Additional Resources' },
 ];

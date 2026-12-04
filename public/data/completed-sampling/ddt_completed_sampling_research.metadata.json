@@ -1,0 +1,492 @@
+{
+  "schema_version": 1,
+  "dataset": "ddt_completed_sampling_research",
+  "source_files": {
+    "ddt_completed_sampling.shp": {
+      "repository_path": "data/source/ddt-completed-sampling/ddt_completed_sampling.shp",
+      "sha256": "156f33a83d70fb4696666930fb159410e7a2e972a7d150b5f74a875f4c015f06"
+    },
+    "ddt_completed_sampling.dbf": {
+      "repository_path": "data/source/ddt-completed-sampling/ddt_completed_sampling.dbf",
+      "sha256": "f0bf2378459f8076de791eb7881554aa187892c3803518d4f273837bc06e30d1"
+    }
+  },
+  "mapping_file": "data/source/ddt-completed-sampling/research-mapping.json",
+  "research_metadata_file": "src/data/research-efforts.ts",
+  "coordinate_policy": {
+    "output_crs": "EPSG:4326",
+    "crs_status": "inferred_user_approved",
+    "swapped_source_records": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "preserve_repeated_points": true,
+    "preserve_outliers": true
+  },
+  "geometry_policy": "Retain one MultiPoint per source record; preserve all point entries, order, repeats, and outliers.",
+  "summary": {
+    "features": 9,
+    "point_entries": 1330,
+    "distinct_locations": 295,
+    "bounds_west_south_east_north": [
+      -122.94109,
+      31.17971,
+      -117.1542,
+      35.08824
+    ],
+    "associations_by_status": {
+      "inferred": 2,
+      "confirmed": 7
+    }
+  },
+  "fields": {
+    "group_id": "Stable sampling group label derived from the original record number.",
+    "src_row": "Original 1-based shapefile/DBF record position; not a research-effort number.",
+    "effort_id": "Stable research-effort ID used by site navigation.",
+    "effort_no": "Original research-effort number.",
+    "eff_title": "Full research title from the site research mapping.",
+    "eff_short": "Short research title from the site research mapping.",
+    "eff_pis": "Comma-separated research-effort investigator names; may differ from source sampling investigators.",
+    "pi_urls": "Institutional investigator URLs, separated by \" | \", in eff_pis order; structured records are in this metadata.",
+    "map_state": "confirmed = explicitly reviewed; inferred = best-guess association for source records 1 or 8.",
+    "map_basis": "Explanation of the research association.",
+    "n_points": "Total point entries, including repetitions.",
+    "n_unique": "Distinct XY pairs within the sampling group.",
+    "axis_swap": "1 if source X/Y values were swapped; 0 otherwise.",
+    "crs_infer": "1: WGS84 assignment is inferred and user-approved, not recovered from source CRS metadata.",
+    "prncpl_": "Original DBF value retained without reinterpretation.",
+    "smplng_s": "Original DBF value retained without reinterpretation.",
+    "smplng_ty": "Original DBF value retained without reinterpretation.",
+    "smplng_tm": "Original DBF value retained without reinterpretation.",
+    "smplng_m": "Original DBF value retained without reinterpretation.",
+    "sflr_c_": "Original DBF value retained without reinterpretation."
+  },
+  "known_limitations": [
+    "No source .prj or .shx was supplied. The index was reconstructed; WGS84 is an approved inference.",
+    "Source dates are text with mixed precision and formatting; no date interpretation was applied.",
+    "Source record 7 notes fill the 254-character field and end mid-list; missing text cannot be recovered.",
+    "Source record 6 notes describe 11 sampling events on two dives, but geometry contains 27 entries at 26 distinct locations.",
+    "Source records 3 and 4 share geometry but describe different analyses; both records are retained.",
+    "Repeated locations and regional outliers are preserved; no assumption is made that each entry is a unique station.",
+    "Source sflr_c_ values are NA throughout; the original field meaning is undocumented.",
+    "Associations for records 1 and 8 are inferred and should be reviewed if more project context becomes available."
+  ],
+  "groups": [
+    {
+      "group_id": "sampling-01",
+      "source_record": 1,
+      "association": {
+        "source_record": 1,
+        "research_effort_id": "benthic-fauna-identification",
+        "status": "inferred",
+        "basis": "Best guess: Gregory Rouse matches effort 7. The source sampling type says sediment and does not establish fauna identification."
+      },
+      "research_effort": {
+        "number": 7,
+        "shortTitle": "Benthic Fauna Identification",
+        "content": "benthic-fauna-identification",
+        "title": "Benthic fauna identification at Dumpsites I, II and control sites",
+        "researchers": [
+          {
+            "name": "Greg Rouse",
+            "profileUrl": "https://grouse.scrippsprofiles.ucsd.edu/"
+          }
+        ]
+      },
+      "original_attributes": {
+        "prncpl_": "Gregory Rouse",
+        "smplng_s": "Completed",
+        "smplng_ty": "sediment",
+        "smplng_tm": "3/6/2023",
+        "smplng_m": "Sampling already completed. Contact PIs for more information.",
+        "sflr_c_": "NA"
+      },
+      "geometry": {
+        "type": "MultiPoint",
+        "point_entries": 17,
+        "unique_locations": 17,
+        "axis_swapped": true,
+        "bounds_west_south_east_north": [
+          -118.5424,
+          33.45665,
+          -118.3169,
+          33.7466
+        ]
+      }
+    },
+    {
+      "group_id": "sampling-02",
+      "source_record": 2,
+      "association": {
+        "source_record": 2,
+        "research_effort_id": "benthic-fauna-identification",
+        "status": "confirmed",
+        "basis": "User confirmed sampling group 2 to research effort 7."
+      },
+      "research_effort": {
+        "number": 7,
+        "shortTitle": "Benthic Fauna Identification",
+        "content": "benthic-fauna-identification",
+        "title": "Benthic fauna identification at Dumpsites I, II and control sites",
+        "researchers": [
+          {
+            "name": "Greg Rouse",
+            "profileUrl": "https://grouse.scrippsprofiles.ucsd.edu/"
+          }
+        ]
+      },
+      "original_attributes": {
+        "prncpl_": "Gregory Rouse, Lisa Levin, Carlos Neira",
+        "smplng_s": "Completed",
+        "smplng_ty": "Benthic invertebrates",
+        "smplng_tm": "8/3/2021",
+        "smplng_m": "Sampling already completed. Contact PIs for more information.",
+        "sflr_c_": "NA"
+      },
+      "geometry": {
+        "type": "MultiPoint",
+        "point_entries": 11,
+        "unique_locations": 11,
+        "axis_swapped": true,
+        "bounds_west_south_east_north": [
+          -118.43687,
+          33.56587,
+          -118.42426,
+          33.57734
+        ]
+      }
+    },
+    {
+      "group_id": "sampling-03",
+      "source_record": 3,
+      "association": {
+        "source_record": 3,
+        "research_effort_id": "benthic-ddt-redistribution",
+        "status": "confirmed",
+        "basis": "User confirmed sampling group 3 to research effort 6."
+      },
+      "research_effort": {
+        "number": 6,
+        "shortTitle": "Benthic DDT Accumulation and Redistribution",
+        "content": "benthic-ddt-accumulation-and-redistribution",
+        "title": "DDT+ accumulation and redistribution by benthic fauna",
+        "researchers": [
+          {
+            "name": "Lisa Levin",
+            "profileUrl": "https://scripps.ucsd.edu/profiles/llevin"
+          },
+          {
+            "name": "Carlos Neira",
+            "profileUrl": "https://cneira.scrippsprofiles.ucsd.edu/"
+          }
+        ]
+      },
+      "original_attributes": {
+        "prncpl_": "Carlos Neira, Lisa Levin",
+        "smplng_s": "Completed",
+        "smplng_ty": "sediment: organic matter, sediment: chlorophyll, sediment: grain size, sediment: pigments",
+        "smplng_tm": "8/3/2021",
+        "smplng_m": "Sampling already completed. Contact PIs for more information.",
+        "sflr_c_": "NA"
+      },
+      "geometry": {
+        "type": "MultiPoint",
+        "point_entries": 7,
+        "unique_locations": 7,
+        "axis_swapped": true,
+        "bounds_west_south_east_north": [
+          -118.4361,
+          33.5659,
+          -118.4243,
+          33.57765
+        ]
+      }
+    },
+    {
+      "group_id": "sampling-04",
+      "source_record": 4,
+      "association": {
+        "source_record": 4,
+        "research_effort_id": "benthic-ddt-redistribution",
+        "status": "confirmed",
+        "basis": "User confirmed sampling group 4 to research effort 6."
+      },
+      "research_effort": {
+        "number": 6,
+        "shortTitle": "Benthic DDT Accumulation and Redistribution",
+        "content": "benthic-ddt-accumulation-and-redistribution",
+        "title": "DDT+ accumulation and redistribution by benthic fauna",
+        "researchers": [
+          {
+            "name": "Lisa Levin",
+            "profileUrl": "https://scripps.ucsd.edu/profiles/llevin"
+          },
+          {
+            "name": "Carlos Neira",
+            "profileUrl": "https://cneira.scrippsprofiles.ucsd.edu/"
+          }
+        ]
+      },
+      "original_attributes": {
+        "prncpl_": "Carlos Neira, Lisa Levin",
+        "smplng_s": "Completed",
+        "smplng_ty": "DDT, PCB, PAH",
+        "smplng_tm": "8/3/2021",
+        "smplng_m": "Sampling already completed. Contact PIs for more information.",
+        "sflr_c_": "NA"
+      },
+      "geometry": {
+        "type": "MultiPoint",
+        "point_entries": 7,
+        "unique_locations": 7,
+        "axis_swapped": true,
+        "bounds_west_south_east_north": [
+          -118.4361,
+          33.5659,
+          -118.4243,
+          33.57765
+        ]
+      }
+    },
+    {
+      "group_id": "sampling-05",
+      "source_record": 5,
+      "association": {
+        "source_record": 5,
+        "research_effort_id": "deepwater-biota-exposure",
+        "status": "confirmed",
+        "basis": "User confirmed sampling group 5 to research effort 5."
+      },
+      "research_effort": {
+        "number": 5,
+        "shortTitle": "Deepwater Biota DDT Exposure",
+        "content": "deepwater-biota-ddt-exposure",
+        "title": "DDT+ in deepwater biota at Dumpsites I and II and potential routes of exposure and transfer",
+        "researchers": [
+          {
+            "name": "Lihini Aluwihare",
+            "profileUrl": "https://scripps.ucsd.edu/profiles/laluwihare",
+            "role": "PI"
+          },
+          {
+            "name": "Anela Choy",
+            "profileUrl": "https://scripps.ucsd.edu/profiles/anela",
+            "role": "PI"
+          },
+          {
+            "name": "Eunha Hoh",
+            "profileUrl": "https://publichealth.sdsu.edu/people/faculty/hoh-eunha",
+            "institution": "SDSU",
+            "role": "Co-PI"
+          }
+        ]
+      },
+      "original_attributes": {
+        "prncpl_": "Lihini Aluwihare, Anela Choy, Eunha Hoh",
+        "smplng_s": "Completed",
+        "smplng_ty": "sediment, particles, deep biota",
+        "smplng_tm": "06/2021",
+        "smplng_m": "Sampling already completed. Contact PIs for more information.",
+        "sflr_c_": "NA"
+      },
+      "geometry": {
+        "type": "MultiPoint",
+        "point_entries": 10,
+        "unique_locations": 10,
+        "axis_swapped": true,
+        "bounds_west_south_east_north": [
+          -119.542595,
+          33.5579,
+          -118.4243,
+          33.5958
+        ]
+      }
+    },
+    {
+      "group_id": "sampling-06",
+      "source_record": 6,
+      "association": {
+        "source_record": 6,
+        "research_effort_id": "microbial-ddt-mitigation",
+        "status": "confirmed",
+        "basis": "User confirmed sampling group 6 to research effort 9."
+      },
+      "research_effort": {
+        "number": 9,
+        "shortTitle": "Microbial DDT Mitigation",
+        "content": "microbial-ddt-mitigation",
+        "title": "Harnessing microbial metabolic pathways to reduce the bioavailability of DDT toxic breakdown products to wildlife",
+        "researchers": [
+          {
+            "name": "Jack Gilbert",
+            "profileUrl": "https://scripps.ucsd.edu/profiles/jagilbert"
+          },
+          {
+            "name": "Paul Jensen",
+            "profileUrl": "https://pjensen.scrippsprofiles.ucsd.edu/"
+          }
+        ]
+      },
+      "original_attributes": {
+        "prncpl_": "Paul Jensen",
+        "smplng_s": "Completed",
+        "smplng_ty": "microbial diversity and composition, genetic potential, microbial taxonomy",
+        "smplng_tm": "8/3/2021",
+        "smplng_m": "Benthic invertebrate specimens and sediment cores collected with ROV Subastian on R/V Falkor cruise FK210726 led by Lisa Levin (chief scientist), Greg Rouse, Paul Jensen, Kira Mizell; points represent 11 sampling events on 2 dives",
+        "sflr_c_": "NA"
+      },
+      "geometry": {
+        "type": "MultiPoint",
+        "point_entries": 27,
+        "unique_locations": 26,
+        "axis_swapped": false,
+        "bounds_west_south_east_north": [
+          -120.941784,
+          32.597386,
+          -117.88368,
+          33.57807
+        ]
+      }
+    },
+    {
+      "group_id": "sampling-07",
+      "source_record": 7,
+      "association": {
+        "source_record": 7,
+        "research_effort_id": "ecosystem-seafood-safety",
+        "status": "confirmed",
+        "basis": "User confirmed sampling group 7 to research effort 8."
+      },
+      "research_effort": {
+        "number": 8,
+        "shortTitle": "Ecosystem, Seafood, and Fishing Safety",
+        "content": "ecosystem-seafood-and-fishing-safety",
+        "title": "Assessing the health and safety of marine ecosystems, seafood, and fishing activities in the Southern California Bight",
+        "researchers": [
+          {
+            "name": "Brice Semmens",
+            "profileUrl": "https://bsemmens.scrippsprofiles.ucsd.edu/"
+          }
+        ]
+      },
+      "original_attributes": {
+        "prncpl_": "Brice Semmens",
+        "smplng_s": "Completed",
+        "smplng_ty": "recreational fish",
+        "smplng_tm": "7/18/22",
+        "smplng_m": "rec fish species (collected by PIER): barred sand bass, boccacio rockfish, california scorpionfish, chub mackerel, kelp bass, ocean whitefish, pacific bonito, pacific sanddab, vermillion rockfish, california barracuda, copper rockfish, gopher rockfish, l",
+        "sflr_c_": "NA"
+      },
+      "geometry": {
+        "type": "MultiPoint",
+        "point_entries": 1165,
+        "unique_locations": 174,
+        "axis_swapped": false,
+        "bounds_west_south_east_north": [
+          -119.81005,
+          32.5375167,
+          -117.1542,
+          34.0643883
+        ]
+      }
+    },
+    {
+      "group_id": "sampling-08",
+      "source_record": 8,
+      "association": {
+        "source_record": 8,
+        "research_effort_id": "benthic-ddt-redistribution",
+        "status": "inferred",
+        "basis": "Best guess: DDX analyses and the Levin/Neira investigators align with effort 6. The source also lists Gregory Rouse."
+      },
+      "research_effort": {
+        "number": 6,
+        "shortTitle": "Benthic DDT Accumulation and Redistribution",
+        "content": "benthic-ddt-accumulation-and-redistribution",
+        "title": "DDT+ accumulation and redistribution by benthic fauna",
+        "researchers": [
+          {
+            "name": "Lisa Levin",
+            "profileUrl": "https://scripps.ucsd.edu/profiles/llevin"
+          },
+          {
+            "name": "Carlos Neira",
+            "profileUrl": "https://cneira.scrippsprofiles.ucsd.edu/"
+          }
+        ]
+      },
+      "original_attributes": {
+        "prncpl_": "Gregory Rouse, Lisa Levin, Carlos Neira",
+        "smplng_s": "Completed",
+        "smplng_ty": "DDX (DDT, DDE, DDD, DDMU)",
+        "smplng_tm": "08/2021",
+        "smplng_m": "Benthic invertebrate specimens and sediment cores collected with ROV Subastian on R/V Falkor cruise FK210726 led by Lisa Levin (chief scientist), Greg Rouse, Paul Jensen, Kira Mizell;",
+        "sflr_c_": "NA"
+      },
+      "geometry": {
+        "type": "MultiPoint",
+        "point_entries": 29,
+        "unique_locations": 25,
+        "axis_swapped": false,
+        "bounds_west_south_east_north": [
+          -120.941784,
+          32.597386,
+          -117.88368,
+          33.578066
+        ]
+      }
+    },
+    {
+      "group_id": "sampling-09",
+      "source_record": 9,
+      "association": {
+        "source_record": 9,
+        "research_effort_id": "ecosystem-seafood-safety",
+        "status": "confirmed",
+        "basis": "User confirmed sampling group 9 to research effort 8."
+      },
+      "research_effort": {
+        "number": 8,
+        "shortTitle": "Ecosystem, Seafood, and Fishing Safety",
+        "content": "ecosystem-seafood-and-fishing-safety",
+        "title": "Assessing the health and safety of marine ecosystems, seafood, and fishing activities in the Southern California Bight",
+        "researchers": [
+          {
+            "name": "Brice Semmens",
+            "profileUrl": "https://bsemmens.scrippsprofiles.ucsd.edu/"
+          }
+        ]
+      },
+      "original_attributes": {
+        "prncpl_": "Brice Semmens",
+        "smplng_s": "Completed",
+        "smplng_ty": "mesopelagic fish",
+        "smplng_tm": "1972",
+        "smplng_m": "CalCOFI formalin preserved mesopelagic fish (Stenobrachius leucopsarus)",
+        "sflr_c_": "NA"
+      },
+      "geometry": {
+        "type": "MultiPoint",
+        "point_entries": 57,
+        "unique_locations": 57,
+        "axis_swapped": false,
+        "bounds_west_south_east_north": [
+          -122.94109,
+          31.17971,
+          -117.27357,
+          35.08824
+        ]
+      }
+    }
+  ],
+  "validation": {
+    "source_attributes_preserved": true,
+    "coordinates_and_order_round_trip": true,
+    "point_repetitions_preserved": true,
+    "valid_geometries": true,
+    "output_crs_round_trip": "EPSG:4326"
+  }
+}

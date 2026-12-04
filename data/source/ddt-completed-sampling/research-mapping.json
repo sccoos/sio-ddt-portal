@@ -1,0 +1,21 @@
+{
+  "source_basename": "ddt_completed_sampling",
+  "coordinate_policy": {
+    "output_crs": "EPSG:4326",
+    "crs_status": "inferred_user_approved",
+    "swapped_source_records": [1, 2, 3, 4, 5],
+    "preserve_repeated_points": true,
+    "preserve_outliers": true
+  },
+  "groups": [
+    {"source_record": 1, "research_effort_id": "benthic-fauna-identification", "status": "inferred", "basis": "Best guess: Gregory Rouse matches effort 7. The source sampling type says sediment and does not establish fauna identification."},
+    {"source_record": 2, "research_effort_id": "benthic-fauna-identification", "status": "confirmed", "basis": "User confirmed sampling group 2 to research effort 7."},
+    {"source_record": 3, "research_effort_id": "benthic-ddt-redistribution", "status": "confirmed", "basis": "User confirmed sampling group 3 to research effort 6."},
+    {"source_record": 4, "research_effort_id": "benthic-ddt-redistribution", "status": "confirmed", "basis": "User confirmed sampling group 4 to research effort 6."},
+    {"source_record": 5, "research_effort_id": "deepwater-biota-exposure", "status": "confirmed", "basis": "User confirmed sampling group 5 to research effort 5."},
+    {"source_record": 6, "research_effort_id": "microbial-ddt-mitigation", "status": "confirmed", "basis": "User confirmed sampling group 6 to research effort 9."},
+    {"source_record": 7, "research_effort_id": "ecosystem-seafood-safety", "status": "confirmed", "basis": "User confirmed sampling group 7 to research effort 8."},
+    {"source_record": 8, "research_effort_id": "benthic-ddt-redistribution", "status": "inferred", "basis": "Best guess: DDX analyses and the Levin/Neira investigators align with effort 6. The source also lists Gregory Rouse."},
+    {"source_record": 9, "research_effort_id": "ecosystem-seafood-safety", "status": "confirmed", "basis": "User confirmed sampling group 9 to research effort 8."}
+  ]
+}

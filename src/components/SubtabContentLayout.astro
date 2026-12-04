@@ -1,14 +1,27 @@
 ---
+import type { Researcher } from '../data/research-efforts';
+
 interface Props {
-  tabName: string;
+  parentCategory: string;
+  title: string;
+  researchers: readonly Researcher[];
 }
-const { tabName } = Astro.props;
+const { parentCategory, title, researchers } = Astro.props;
 ---
 <article class="subtab-content-layout">
   <header class="subtab-content-header">
-    <h2>{tabName}</h2>
+    <p class="subtab-parent-category">{parentCategory}</p>
+    <h2>{title}</h2>
+    <p class="subtab-investigators">
+      <strong>Principal Investigators:</strong>{' '}
+      {researchers.map((researcher, index) => (
+        <Fragment>{index > 0 ? ', ' : ''}<a href={researcher.profileUrl}>{researcher.name}</a></Fragment>
+      ))}
+    </p>
   </header>
+  <!-- Shared framed placeholder; each subtab's MDX supplies its future content. -->
   <div class="subtab-content-body">
+    <span class="subtab-content-placeholder">PLACEHOLDER DIV</span>
     <slot />
   </div>
 </article>
