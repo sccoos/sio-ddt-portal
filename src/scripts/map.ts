@@ -63,12 +63,47 @@ function initializeMap() {
     removeSamplingInteractions = initializeSamplingInteractions(map);
     samplingView = initializeSamplingView(map);
     updateMapView();
-    map.on('load', () => {
+    const activeMap = map;
+    let usingFallback = false;
+    let sourceError = false;
+    const showSourceWarning = (text: string) => {
       clearTimeout(loadingTimer);
       container.setAttribute('aria-busy', 'false');
-      if (status) status.hidden = true;
+      if (message) message.textContent = text;
+      if (status) status.hidden = false;
+      if (retry) retry.hidden = false;
+    };
+    const useFallback = () => {
+      if (usingFallback) return;
+      usingFallback = true;
+      // Swap only the basemap, preserving research layers, camera, and interactions.
+      activeMap.setLayoutProperty('ocean-fallback', 'visibility', 'visible');
+      activeMap.removeLayer('noaa-ncei-relief');
+      activeMap.removeSource('noaa-ncei-relief');
+      if (!sourceError) {
+        if (status) status.hidden = true;
+        if (retry) retry.hidden = true;
+      }
+    };
+    activeMap.on('load', () => {
+      clearTimeout(loadingTimer);
+      container.setAttribute('aria-busy', 'false');
+      if (status && !sourceError) status.hidden = true;
     });
-    map.on('error', showError);
+    activeMap.on('error', (event) => {
+      // Source errors bubble with sourceId, which MapLibre's generic error type omits.
+      const sourceId = 'sourceId' in event ? event.sourceId : undefined;
+      if (sourceId === 'noaa-ncei-relief') {
+        useFallback();
+      } else if (sourceId) {
+        sourceError = true;
+        showSourceWarning(sourceId === 'ocean-fallback'
+          ? 'Basemap imagery is unavailable. Research layers remain interactive. Try again to reload imagery.'
+          : 'Some research layers could not load. Try again to reload them.');
+      } else {
+        showError();
+      }
+    });
   } catch {
     showError();
   }

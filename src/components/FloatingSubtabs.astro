@@ -2,26 +2,36 @@
 import { navigationTabs } from '../data/navigation';
 ---
 <div class="floating-subtabs" data-subtab-control hidden={!navigationTabs[0]?.subtabs?.length}>
-  {navigationTabs.filter((tab) => tab.subtabs?.length).map((tab) => (
-    <div
-      class="subtab-group"
-      role="group"
-      aria-label={`${tab.label} subtabs`}
-      data-subtab-group={tab.id}
-      hidden={tab.id !== navigationTabs[0]?.id}
-    >
-      {tab.subtabs?.map((subtab, index) => (
-        <button
-          type="button"
-          class="subtab-button"
-          data-subtab={subtab.id}
-          data-parent-topic={tab.id}
-          aria-pressed="false"
-          tabindex={index === 0 ? 0 : -1}
+  <button type="button" class="subtab-scroll-button" data-subtab-scroll="left" aria-label="Scroll projects left" aria-controls="project-navigation-scroll" disabled>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 6-6 6 6 6" /></svg>
+  </button>
+  <div class="subtab-scroll-frame">
+    <div class="subtab-scroll-viewport" id="project-navigation-scroll" data-subtab-scroll-viewport>
+      {navigationTabs.filter((tab) => tab.subtabs?.length).map((tab) => (
+        <div
+          class="subtab-group"
+          role="group"
+          aria-label={`${tab.label} subtabs`}
+          data-subtab-group={tab.id}
+          hidden={tab.id !== navigationTabs[0]?.id}
         >
-          {subtab.label}
-        </button>
+          {tab.subtabs?.map((subtab, index) => (
+            <button
+              type="button"
+              class="subtab-button"
+              data-subtab={subtab.id}
+              data-parent-topic={tab.id}
+              aria-pressed="false"
+              tabindex={index === 0 ? 0 : -1}
+            >
+              {subtab.label}
+            </button>
+          ))}
+        </div>
       ))}
     </div>
-  ))}
+  </div>
+  <button type="button" class="subtab-scroll-button" data-subtab-scroll="right" aria-label="Scroll projects right" aria-controls="project-navigation-scroll" disabled>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
+  </button>
 </div>

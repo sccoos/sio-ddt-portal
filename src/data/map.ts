@@ -29,8 +29,22 @@ const reliefStyle: StyleSpecification = {
       tileSize: 512,
       attribution: '<a href="https://www.ncei.noaa.gov/products/bathymetry">NOAA NCEI</a>',
     },
+    'ocean-fallback': {
+      type: 'raster',
+      tiles: ['https://services.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Base/MapServer/tile/{z}/{y}/{x}'],
+      tileSize: 256,
+      maxzoom: 16,
+      attribution: 'Ocean basemap: Esri, Garmin, GEBCO, NOAA NGDC, and other contributors',
+    },
   },
   layers: [
+    {
+      id: 'ocean-fallback',
+      type: 'raster',
+      source: 'ocean-fallback',
+      layout: { visibility: 'none' },
+      paint: { 'raster-fade-duration': 0 },
+    },
     {
       id: 'noaa-ncei-relief',
       type: 'raster',

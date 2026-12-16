@@ -7,6 +7,63 @@ const groups = Array.from(document.querySelectorAll<HTMLElement>('[data-subtab-g
 const subtabButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-subtab]'));
 const contentPanels = Array.from(document.querySelectorAll<HTMLElement>('[data-subtab-content]'));
 const restoreMap = document.querySelector<HTMLButtonElement>('[data-map-restore]');
+const projectScroll = document.querySelector<HTMLElement>('[data-subtab-scroll-viewport]');
+const scrollLeft = document.querySelector<HTMLButtonElement>('[data-subtab-scroll="left"]');
+const scrollRight = document.querySelector<HTMLButtonElement>('[data-subtab-scroll="right"]');
+const overviewDialog = document.querySelector<HTMLDialogElement>('[data-overview-dialog]');
+
+overviewDialog?.addEventListener('close', () => {
+  if (tabs.find((tab) => tab.getAttribute('aria-selected') === 'true')?.dataset.topic === 'overview') {
+    const canvas = panel?.querySelector<HTMLCanvasElement>('canvas');
+    (canvas ?? panel)?.focus({ preventScroll: true });
+  }
+});
+
+function updateProjectScroll() {
+  if (!control || !projectScroll || control.hidden) return;
+  const group = groups.find((item) => !item.hidden);
+  const style = getComputedStyle(control);
+  const availableWidth = control.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+  control.dataset.overflow = String((group?.scrollWidth ?? 0) > availableWidth + 1);
+  const canScrollLeft = projectScroll.scrollLeft > 1;
+  const canScrollRight = projectScroll.scrollLeft + projectScroll.clientWidth < projectScroll.scrollWidth - 1;
+  control.dataset.canScrollLeft = String(canScrollLeft);
+  control.dataset.canScrollRight = String(canScrollRight);
+  if (scrollLeft) scrollLeft.disabled = !canScrollLeft;
+  if (scrollRight) scrollRight.disabled = !canScrollRight;
+}
+
+function revealSelectedProject() {
+  if (!projectScroll || control?.hidden) return;
+  updateProjectScroll();
+  const selected = subtabButtons.find((button) => button.getAttribute('aria-pressed') === 'true');
+  if (selected) {
+    const viewport = projectScroll.getBoundingClientRect();
+    const bounds = selected.getBoundingClientRect();
+    const padding = 24; // Keep the selected label clear of the edge fades.
+    const delta = bounds.left < viewport.left + padding
+      ? bounds.left - viewport.left - padding
+      : bounds.right > viewport.right - padding
+        ? bounds.right - viewport.right + padding
+        : 0;
+    projectScroll.scrollBy({ left: delta, behavior: 'instant' });
+  }
+  updateProjectScroll();
+}
+
+projectScroll?.addEventListener('scroll', updateProjectScroll, { passive: true });
+for (const [button, direction] of [[scrollLeft, -1], [scrollRight, 1]] as const) {
+  button?.addEventListener('click', () => {
+    if (!projectScroll) return;
+    projectScroll.scrollBy({
+      left: direction * projectScroll.clientWidth * 0.75,
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+    });
+  });
+}
+const projectScrollObserver = new ResizeObserver(revealSelectedProject);
+if (control) projectScrollObserver.observe(control);
+void document.fonts.ready.then(revealSelectedProject);
 
 // Preline owns top-level activation; the content pane and map remain mounted.
 HSTabs.autoInit();
@@ -22,6 +79,10 @@ function selectTopic(tab: HTMLButtonElement, subtabId?: string, updateHash = fal
   panel?.setAttribute('aria-labelledby', tab.id);
 
   const topicId = tab.dataset.topic!;
+  if (overviewDialog) {
+    if (topicId === 'overview' && !overviewDialog.open) overviewDialog.showModal();
+    else if (topicId !== 'overview' && overviewDialog.open) overviewDialog.close();
+  }
   const buttons = subtabButtons.filter((button) => button.dataset.parentTopic === topicId);
   const selectedButton = buttons.find((button) => button.dataset.subtab === subtabId);
   const selectedId = selectedButton?.dataset.subtab;
@@ -40,6 +101,8 @@ function selectTopic(tab: HTMLButtonElement, subtabId?: string, updateHash = fal
     button.setAttribute('aria-pressed', String(selected));
     button.tabIndex = selected || (!selectedButton && button === buttons[0]) ? 0 : -1;
   });
+  if (!selectedButton) projectScroll?.scrollTo({ left: 0, behavior: 'instant' });
+  revealSelectedProject();
 
   const hash = `#${topicId}${selectedId ? `/${selectedId}` : ''}`;
   if (updateHash && window.location.hash !== hash) window.history.pushState(null, '', hash);
@@ -101,7 +164,7 @@ subtabButtons.forEach((button) => {
     event.preventDefault();
     const target = siblings[next];
     if (target) {
-      target.focus();
+      target.focus({ preventScroll: true });
       activate(target);
     }
   });

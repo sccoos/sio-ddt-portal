@@ -105,7 +105,46 @@ h1 { margin: 0; font-family: var(--font-serif); font-size: 1.75rem; font-weight:
 }
 
 /* Content overlays sit above the persistent map and future geographic layers. */
+.overview-dialog {
+  position: fixed;
+  inset: auto;
+  top: 50%;
+  left: calc(var(--sidebar-width) + (100vw - var(--sidebar-width)) / 2);
+  transform: translate(-50%, -50%);
+  width: min(48rem, calc(100vw - var(--sidebar-width) - 4rem));
+  max-height: calc(100dvh - 4rem);
+  margin: 0;
+  padding: clamp(1.5rem, 3vw, 3rem);
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--text);
+  box-shadow: 0 12px 48px #0003;
+  text-align: center;
+}
+.overview-dialog::backdrop { background: transparent; }
+.overview-logos { display: flex; align-items: center; justify-content: space-between; gap: 2rem; margin-bottom: 2rem; padding-bottom: 2rem; border-bottom: 1px solid var(--border); }
+.overview-logos img { display: block; width: 100%; height: auto; }
+.overview-logo-sccoos { max-width: 40%; }
+.overview-logo-scripps { display: block; width: 55%; }
+.overview-dialog h2 { margin: 0; font-family: var(--font-serif); font-size: clamp(1.5rem, 2vw, 2rem); font-weight: 700; line-height: 1.2; text-wrap: balance; }
+.overview-description { margin-top: 1.5rem; font-size: 1.125rem; line-height: 1.65; }
+.overview-description p { margin: 0; }
+.overview-description p + p { margin-top: 1rem; }
+.overview-description hr { margin: 1.5rem 0; border: 0; border-top: 1px solid var(--border); }
+.overview-development { font-size: 1rem; color: var(--text-secondary); }
+.overview-development a { color: var(--accent); text-decoration: underline; text-underline-offset: 0.15em; overflow-wrap: anywhere; }
+.overview-actions { display: flex; justify-content: center; margin-top: 2rem; }
+.overview-explore { display: inline-flex; align-items: center; justify-content: center; gap: 0.75rem; min-height: 3rem; padding: 0.75rem 1.5rem; border: 1px solid transparent; border-radius: var(--radius-control); background: var(--accent); color: var(--surface); font-weight: 600; }
+.overview-explore:hover { background: color-mix(in srgb, var(--accent) 85%, var(--text)); }
+.overview-explore:focus-visible { outline-offset: 3px; }
 .floating-subtabs {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
   position: absolute;
   z-index: 3;
   left: 50%;
@@ -117,12 +156,24 @@ h1 { margin: 0; font-family: var(--font-serif); font-size: 1.75rem; font-weight:
   border-radius: var(--radius-control);
   background: var(--surface);
   box-shadow: var(--shadow-floating);
-  overflow-x: auto;
 }
+.subtab-scroll-frame { position: relative; min-width: 0; }
+.subtab-scroll-viewport { overflow-x: auto; scrollbar-width: none; }
+.subtab-scroll-viewport::-webkit-scrollbar { display: none; }
+.subtab-scroll-frame::before, .subtab-scroll-frame::after { content: ''; position: absolute; top: 0; bottom: 0; width: 1.5rem; z-index: 1; pointer-events: none; opacity: 0; }
+.subtab-scroll-frame::before { left: 0; background: linear-gradient(to right, var(--surface), transparent); }
+.subtab-scroll-frame::after { right: 0; background: linear-gradient(to left, var(--surface), transparent); }
+.floating-subtabs[data-can-scroll-left='true'] .subtab-scroll-frame::before,
+.floating-subtabs[data-can-scroll-right='true'] .subtab-scroll-frame::after { opacity: 1; }
+.subtab-scroll-button { display: none; flex: 0 0 2rem; width: 2rem; height: 2.75rem; place-items: center; border: 0; border-radius: var(--radius-control); background: transparent; color: var(--accent); }
+.floating-subtabs[data-overflow='true'] .subtab-scroll-button { display: grid; }
+.subtab-scroll-button:disabled { visibility: hidden; }
+.subtab-scroll-button:hover { background: var(--surface-hover); }
 .subtab-group { display: flex; gap: 0.25rem; width: max-content; }
 .subtab-button {
   position: relative;
   flex-shrink: 0;
+  white-space: nowrap;
   min-width: 2.75rem;
   min-height: 2.75rem;
   padding: 0.5rem 0.8rem;
@@ -162,6 +213,7 @@ h1 { margin: 0; font-family: var(--font-serif); font-size: 1.75rem; font-weight:
 .subtab-investigators { margin: 0.75rem 0 0; font-size: 1rem; line-height: 1.5; }
 .subtab-investigators strong { font-weight: 600; }
 .subtab-investigators a { color: var(--accent); text-decoration: underline; text-underline-offset: 0.15em; }
+.subtab-project-summary { margin: 1rem 0 0; font-size: 1rem; line-height: 1.65; }
 .subtab-content-body {
   position: relative;
   margin-top: var(--spacing-pane);
