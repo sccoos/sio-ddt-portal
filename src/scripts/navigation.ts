@@ -123,6 +123,16 @@ function activateParentTopic(tab: HTMLButtonElement) {
   selectTopic(tab, defaultSubtabId, true);
 }
 
+document.querySelector<HTMLFormElement>('[data-overview-explore]')?.addEventListener('submit', (event) => {
+  const firstResearchTab = tabs.find((tab) =>
+    subtabButtons.some((button) => button.dataset.parentTopic === tab.dataset.topic),
+  );
+  if (!firstResearchTab) return;
+  event.preventDefault();
+  activateParentTopic(firstResearchTab);
+  firstResearchTab.focus({ preventScroll: true });
+});
+
 tabs.forEach((tab, index) => {
   tab.addEventListener('click', () => activateParentTopic(tab));
   tab.addEventListener('keydown', (event) => {
