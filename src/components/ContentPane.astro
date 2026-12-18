@@ -3,6 +3,7 @@ import { navigationTabs } from '../data/navigation';
 import SubtabContentLayer from './SubtabContentLayer.astro';
 import FloatingSubtabs from './FloatingSubtabs.astro';
 import OverviewDialog from './OverviewDialog.astro';
+import AdditionalResources from './AdditionalResources.astro';
 ---
 <main
   id="content-pane"
@@ -15,6 +16,7 @@ import OverviewDialog from './OverviewDialog.astro';
 >
   <slot />
   <SubtabContentLayer />
+  <AdditionalResources />
   <FloatingSubtabs />
   <OverviewDialog />
 </main>

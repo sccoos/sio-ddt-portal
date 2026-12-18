@@ -106,13 +106,14 @@ h1 { margin: 0; font-family: var(--font-serif); font-size: 1.75rem; font-weight:
 
 /* Content overlays sit above the persistent map and future geographic layers. */
 .overview-dialog {
-  position: fixed;
+  position: absolute;
+  z-index: 4;
   inset: auto;
   top: 50%;
-  left: calc(var(--sidebar-width) + (100vw - var(--sidebar-width)) / 2);
+  left: 50%;
   transform: translate(-50%, -50%);
-  width: min(48rem, calc(100vw - var(--sidebar-width) - 4rem));
-  max-height: calc(100dvh - 4rem);
+  width: min(48rem, calc(100% - 4rem));
+  max-height: calc(100% - 4rem);
   margin: 0;
   padding: clamp(1.5rem, 3vw, 3rem);
   overflow-y: auto;
@@ -125,7 +126,6 @@ h1 { margin: 0; font-family: var(--font-serif); font-size: 1.75rem; font-weight:
   box-shadow: 0 12px 48px #0003;
   text-align: center;
 }
-.overview-dialog::backdrop { background: transparent; }
 .overview-logos { display: flex; align-items: center; justify-content: space-between; gap: 2rem; margin-bottom: 2rem; padding-bottom: 2rem; border-bottom: 1px solid var(--border); }
 .overview-logos img { display: block; width: 100%; height: auto; }
 .overview-logo-sccoos { max-width: 40%; }
@@ -195,6 +195,16 @@ h1 { margin: 0; font-family: var(--font-serif); font-size: 1.75rem; font-weight:
 .subtab-button[aria-pressed='true'] { background: var(--surface-active); color: var(--accent); font-weight: 600; }
 .subtab-button.is-sampling-highlighted { box-shadow: inset 0 0 0 2px var(--sampling-highlight); }
 /* Content fills the pane; the map rises above it when minimized. */
+.additional-resources { position: absolute; inset: 0; z-index: 1; overflow-y: auto; padding: clamp(1.5rem, 4vw, 3rem); background: var(--surface); color: var(--text); }
+.additional-resources-content { max-width: 52rem; margin-inline: auto; }
+.additional-resources h2 { margin: 0; font-family: var(--font-serif); font-size: 2rem; font-weight: 700; line-height: 1.2; }
+.additional-resources-intro { margin: 1rem 0 2rem; max-width: 65ch; line-height: 1.65; color: var(--text-secondary); }
+.resource-group + .resource-group { margin-top: 2rem; }
+.resource-group h3 { margin: 0 0 0.5rem; font-size: 1rem; font-weight: 600; }
+.resource-list { margin: 0; padding: 0; list-style: none; }
+.resource-list li { padding: 1rem 0; border-top: 1px solid var(--border); }
+.resource-list a { color: var(--accent); font-size: 1.125rem; text-decoration: underline; text-underline-offset: 0.15em; overflow-wrap: anywhere; }
+.resource-list p { margin: 0.4rem 0 0; max-width: 65ch; line-height: 1.6; color: var(--text-secondary); }
 .subtab-content-layer { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
 .subtab-content-panel { position: absolute; inset: 0; overflow-y: auto; pointer-events: auto; }
 .subtab-content-layout {
@@ -215,12 +225,27 @@ h1 { margin: 0; font-family: var(--font-serif); font-size: 1.75rem; font-weight:
 .subtab-project-summary { margin: 1rem 0 0; font-size: 1rem; line-height: 1.65; }
 .subtab-data-access { margin: 0.75rem 0 0; text-align: right; font-size: 0.875rem; line-height: 1.5; }
 .subtab-data-access a { color: var(--accent); text-decoration: underline; text-underline-offset: 0.15em; }
+.research-resources { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border); min-width: 0; }
+.research-resources h3 { margin: 0 0 0.75rem; font-size: 1.125rem; font-weight: 600; }
+.research-resource-list { margin: 0; padding: 0; list-style: none; }
+.research-resource-list li { padding: 1rem 0; border-top: 1px solid var(--border); }
+.research-resource-list li:first-child { border-top: 0; }
+.research-resource-list a { color: var(--accent); font-size: 1.125rem; line-height: 1.5; text-decoration: underline; text-underline-offset: 0.15em; overflow-wrap: anywhere; }
+.research-resource-attribution { margin: 0.5rem 0 0; font-size: 0.875rem; line-height: 1.5; color: var(--text-secondary); }
+.research-resource-source { margin: 0.125rem 0 0; font-size: 0.875rem; line-height: 1.5; color: var(--text-secondary); }
 .subtab-content-body {
-  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
   margin-top: var(--spacing-pane);
   border: 1px solid var(--frame-color);
   border-radius: var(--radius-frame);
   padding: var(--spacing-pane);
+}
+.subtab-results {
+  position: relative;
+  flex: 1;
+  min-height: 12rem;
   font-family: var(--font-serif);
   font-size: 1.125rem;
   line-height: 1.65;
@@ -240,12 +265,12 @@ h1 { margin: 0; font-family: var(--font-serif); font-size: 1.75rem; font-weight:
 @media (prefers-reduced-motion: reduce) {
   .subtab-content-spinner { animation: none; }
 }
-.subtab-content-body :is(p, ul, ol, blockquote) { max-width: 68ch; }
-.subtab-content-body :is(h2, h3, h4) { margin: 2rem 0 0.75rem; font-family: var(--font-sans); font-size: 1.25rem; font-weight: 600; line-height: 1.35; }
-.subtab-content-body :is(p, ul, ol, blockquote, figure) + :is(p, ul, ol, blockquote, figure) { margin-top: 1rem; }
-.subtab-content-body :is(figcaption, .source-note) { font-family: var(--font-sans); font-size: 0.875rem; line-height: 1.45; color: var(--text-secondary); }
-.subtab-content-body a { color: var(--accent); text-decoration: underline; text-underline-offset: 0.15em; }
-.subtab-content-body :is(table, .numeric-value) { font-variant-numeric: tabular-nums; }
+.subtab-results :is(p, ul, ol, blockquote) { max-width: 68ch; }
+.subtab-results :is(h2, h3, h4) { margin: 2rem 0 0.75rem; font-family: var(--font-sans); font-size: 1.25rem; font-weight: 600; line-height: 1.35; }
+.subtab-results :is(p, ul, ol, blockquote, figure) + :is(p, ul, ol, blockquote, figure) { margin-top: 1rem; }
+.subtab-results :is(figcaption, .source-note) { font-family: var(--font-sans); font-size: 0.875rem; line-height: 1.45; color: var(--text-secondary); }
+.subtab-results a { color: var(--accent); text-decoration: underline; text-underline-offset: 0.15em; }
+.subtab-results :is(table, .numeric-value) { font-variant-numeric: tabular-nums; }
 
 .content-pane[data-map-state='minimized'] .map-layer {
   top: var(--mini-map-gap);

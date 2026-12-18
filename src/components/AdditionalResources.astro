@@ -1,0 +1,22 @@
+---
+import { additionalResourceGroups } from '../data/additional-resources';
+---
+<section class="additional-resources" data-additional-resources aria-labelledby="additional-resources-title" hidden>
+  <div class="additional-resources-content">
+    <h2 id="additional-resources-title">Additional Resources</h2>
+    <p class="additional-resources-intro">Explore the history, project background, and broader context of DDT research in Southern California.</p>
+    {additionalResourceGroups.map((group) => (
+      <section class="resource-group" aria-label={group.title}>
+        <h3>{group.title}</h3>
+        <ul class="resource-list">
+          {group.resources.map((resource) => (
+            <li>
+              <a href={resource.url}>{resource.title}</a>
+              <p>{resource.description}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</section>

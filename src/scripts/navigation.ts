@@ -11,11 +11,20 @@ const projectScroll = document.querySelector<HTMLElement>('[data-subtab-scroll-v
 const scrollLeft = document.querySelector<HTMLButtonElement>('[data-subtab-scroll="left"]');
 const scrollRight = document.querySelector<HTMLButtonElement>('[data-subtab-scroll="right"]');
 const overviewDialog = document.querySelector<HTMLDialogElement>('[data-overview-dialog]');
+const additionalResources = document.querySelector<HTMLElement>('[data-additional-resources]');
 
 overviewDialog?.addEventListener('close', () => {
   if (tabs.find((tab) => tab.getAttribute('aria-selected') === 'true')?.dataset.topic === 'overview') {
     const canvas = panel?.querySelector<HTMLCanvasElement>('canvas');
     (canvas ?? panel)?.focus({ preventScroll: true });
+  }
+});
+
+// Nonmodal dialogs leave the topic tabs available; retain Escape dismissal.
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && overviewDialog?.open) {
+    event.preventDefault();
+    overviewDialog.close();
   }
 });
 
@@ -79,8 +88,9 @@ function selectTopic(tab: HTMLButtonElement, subtabId?: string, updateHash = fal
   panel?.setAttribute('aria-labelledby', tab.id);
 
   const topicId = tab.dataset.topic!;
+  if (additionalResources) additionalResources.hidden = topicId !== 'additional-resources';
   if (overviewDialog) {
-    if (topicId === 'overview' && !overviewDialog.open) overviewDialog.showModal();
+    if (topicId === 'overview' && !overviewDialog.open) overviewDialog.show();
     else if (topicId !== 'overview' && overviewDialog.open) overviewDialog.close();
   }
   const buttons = subtabButtons.filter((button) => button.dataset.parentTopic === topicId);

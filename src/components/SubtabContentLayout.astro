@@ -1,14 +1,15 @@
 ---
-import type { Researcher } from '../data/research-efforts';
+import type { Researcher, ResearchResource } from '../data/research-efforts';
 
 interface Props {
   parentCategory: string;
   title: string;
   projectSummary: string;
   dataAccessUrl: string;
+  resources: readonly ResearchResource[];
   researchers: readonly Researcher[];
 }
-const { parentCategory, title, projectSummary, dataAccessUrl, researchers } = Astro.props;
+const { parentCategory, title, projectSummary, dataAccessUrl, resources, researchers } = Astro.props;
 ---
 <article class="subtab-content-layout">
   <header class="subtab-content-header">
@@ -22,13 +23,29 @@ const { parentCategory, title, projectSummary, dataAccessUrl, researchers } = As
     </p>
     <p class="subtab-project-summary">{projectSummary}</p>
   </header>
-  <!-- Shared framed placeholder; each subtab's MDX supplies its future content. -->
+  <!-- Results and related resources share a frame; the loader belongs only to results. -->
   <div class="subtab-content-body">
-    <span class="subtab-content-placeholder" role="status">
-      <span class="subtab-content-spinner" aria-hidden="true"></span>
-      <span class="sr-only">Loading research content…</span>
-    </span>
-    <slot />
+    <div class="subtab-results">
+      <span class="subtab-content-placeholder" role="status">
+        <span class="subtab-content-spinner" aria-hidden="true"></span>
+        <span class="sr-only">Loading research content…</span>
+      </span>
+      <slot />
+    </div>
+    {resources.length > 0 && (
+      <section class="research-resources" aria-label="Publications and resources">
+        <h3>Publications &amp; Resources</h3>
+        <ul class="research-resource-list">
+          {resources.map((resource) => (
+            <li>
+              <a href={resource.url}>{resource.title} <span aria-hidden="true">↗</span></a>
+              <p class="research-resource-attribution">{resource.attribution}</p>
+              <p class="research-resource-source">{resource.source}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
   </div>
   <p class="subtab-data-access"><a href={dataAccessUrl}>Access archived project data.</a></p>
 </article>

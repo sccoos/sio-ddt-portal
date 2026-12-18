@@ -48,14 +48,14 @@ export const navigationTabs: readonly NavigationTab[] = [
       'deepwater-biota-exposure',
       'benthic-ddt-redistribution',
       'benthic-fauna-identification',
-      'microbial-ddt-mitigation',
     ]),
   },
   {
     id: 'health-safety',
     label: 'Health & Safety',
     subtabs: researchSubtabs([
-      'ecosystem-seafood-safety'
+      'ecosystem-seafood-safety',
+      'microbial-ddt-mitigation',
     ]),
   },
   { id: 'additional-resources', label: 'Additional Resources' },
