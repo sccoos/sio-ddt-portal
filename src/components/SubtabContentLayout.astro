@@ -5,9 +5,10 @@ interface Props {
   parentCategory: string;
   title: string;
   projectSummary: string;
+  dataAccessUrl: string;
   researchers: readonly Researcher[];
 }
-const { parentCategory, title, projectSummary, researchers } = Astro.props;
+const { parentCategory, title, projectSummary, dataAccessUrl, researchers } = Astro.props;
 ---
 <article class="subtab-content-layout">
   <header class="subtab-content-header">
@@ -29,4 +30,5 @@ const { parentCategory, title, projectSummary, researchers } = Astro.props;
     </span>
     <slot />
   </div>
+  <p class="subtab-data-access"><a href={dataAccessUrl}>Access archived project data.</a></p>
 </article>
