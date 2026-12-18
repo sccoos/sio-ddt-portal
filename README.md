@@ -2,10 +2,6 @@
 
 A static Astro website for DDT & Chemical Dumping in the Southern California Bight. The initial layout has a non-clickable title, a configurable column of topic tabs, and an independent content pane containing a persistent MapLibre map centered over San Pedro Basin and floating subtab buttons. All topics show the disposal-site polygons and associated sampling points. Hovering or keyboard-focusing a visible floating subtab highlights its sampling points. Help is deferred. Phone-specific controls and layouts are deferred; keep one shared layout until those requirements are established.
 
-## Style direction
-
-The [visual journalism style rules](docs/visual-journalism-style.md) capture layout decisions, typography, palette, controls, and evidence presentation. The first visual pass applies Source Serif 4 / Source Sans 3, a neutral light/dark palette, and restrained control surfaces. Fonts are bundled and served locally; license copies are in `public/fonts/`.
-
 ## Development
 
 Use Node.js 22.22.2 (`nvm install && nvm use`) and npm 10 or newer.
@@ -49,14 +45,6 @@ Topic/subtab selection is reflected in the URL hash (`#topic/subtab`), for examp
 The initial camera is near the [San Pedro Basin DDT mooring](https://erddap.cencoos.org/erddap/info/san-pedro-basin-ddt-mooring/index.html); it does not depict a dumpsite boundary. The basemap uses [Esri's World Ocean Base tiles](https://services.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Base/MapServer), with attribution to Esri and its data contributors. MapLibre requests 256-pixel Web Mercator tiles without a token, using cached zoom levels through 16. The previous NOAA DEM Global Mosaic image-service specification remains commented out in `src/data/map.ts` for a possible return when service is restored. Esri Ocean is the sole basemap; there is no automatic fallback. Basemap imagery requires internet access; a loading message, timeout, and retry action handle failures. The site's own files are static. The surrounding UI follows the system light/dark preference; the geographic basemap retains the same Esri Ocean imagery in both modes.
 
 D3 can be added when a custom visualization is introduced.
-
-## Completed sampling dataset
-
-The [reconstructed sampling dataset](docs/completed-sampling.md) associates the nine source sampling groups with research efforts. GIS files, GeoJSON, metadata, and a ZIP bundle are in `public/data/completed-sampling/`. Original source bytes and the reviewed mapping are in `data/source/ddt-completed-sampling/`; `scripts/reconstruct_sampling.py` rebuilds and validates the outputs using current research metadata. The inferred CRS and best-guess associations are explicitly documented. Small white map points stay amber for the selected subtab's effort. Hovering or keyboard-focusing another subtab adds its points; a parent adds all its children's points without selecting that parent. Leaving a preview keeps the selected geometry highlighted. This interaction is one-way; hovering points does not reveal or switch controls. Efforts 1–4 currently have no mapped sampling groups.
-
-## Disposal-site geometry
-
-The [SCCWRP disposal-site polygons](docs/disposal-sites.md) are rendered above the relief basemap with thin white outlines, a light white fill, and "Site 1", "Site 2", etc. labels. The layer is independent of research selection and has no interaction. Map attribution is reserved for the basemap; dataset provenance stays in the documentation and metadata. Source files are preserved in `data/source/disposal-sites-sccwrp-1973/`; the GeoJSON and metadata are in `public/data/disposal-sites/`. Rebuild with `python3 scripts/convert_disposal_sites.py`.
 
 ## GitHub Pages deployment
 
