@@ -23,7 +23,10 @@ const { parentCategory, title, projectSummary, researchers } = Astro.props;
   </header>
   <!-- Shared framed placeholder; each subtab's MDX supplies its future content. -->
   <div class="subtab-content-body">
-    <span class="subtab-content-placeholder">PLACEHOLDER DIV</span>
+    <span class="subtab-content-placeholder" role="status">
+      <span class="subtab-content-spinner" aria-hidden="true"></span>
+      <span class="sr-only">Loading research content…</span>
+    </span>
     <slot />
   </div>
 </article>

@@ -62,6 +62,26 @@ export const researchEfforts = {
       { name: 'David Valentine', profileUrl: 'https://www.igpms.ucsb.edu/people/core-faculty/david-valentine', institution: 'UCSB' },
     ],
   },
+  'benthic-fauna-identification': {
+    shortTitle: 'Benthic Invertebrate Identification',
+    content: 'benthic-fauna-identification',
+    title: 'Benthic fauna identification at Dumpsites 1, 2, and control sites',
+    projectSummary: 'Detailed species identification and DNA sequencing document the diversity of seafloor life at Dumpsites 1 and 2 and nearby control sites, including species new to science. Preserved specimens and publicly accessible genetic records establish a lasting reference for tracking biodiversity and assessing future environmental change.',
+    researchers: [
+      { name: 'Greg Rouse', profileUrl: 'https://grouse.scrippsprofiles.ucsd.edu/' },
+    ],
+  },
+  'benthic-ddt-redistribution': {
+    shortTitle: 'Benthic Invertebrate DDT+ Accumulation and Redistribution',
+    content: 'benthic-ddt-accumulation-and-redistribution',
+    title: 'DDT+ accumulation and redistribution by benthic fauna',
+    projectSummary: 'Seafloor animals connect contaminated sediments with the wider marine food web. By examining pollutants in animal tissues alongside sediment conditions and community composition, this work investigates how benthic fauna accumulate DDT-related compounds, may redistribute them, and respond to the environments they inhabit.',
+    researchers: [
+      { name: 'Lisa Levin', profileUrl: 'https://scripps.ucsd.edu/profiles/llevin' },
+      { name: 'Greg Rouse', profileUrl: 'https://grouse.scrippsprofiles.ucsd.edu/' },
+      { name: 'Carlos Neira', profileUrl: 'https://cneira.scrippsprofiles.ucsd.edu/' },
+    ],
+  },
   'deepwater-biota-exposure': {
     shortTitle: 'Deepwater Biota DDT+ Exposure',
     content: 'deepwater-biota-ddt-exposure',
@@ -71,25 +91,6 @@ export const researchEfforts = {
       { name: 'Lihini Aluwihare', profileUrl: 'https://scripps.ucsd.edu/profiles/laluwihare', role: 'PI' },
       { name: 'Anela Choy', profileUrl: 'https://scripps.ucsd.edu/profiles/anela', role: 'PI' },
       { name: 'Eunha Hoh', profileUrl: 'https://publichealth.sdsu.edu/people/faculty/hoh-eunha', institution: 'SDSU', role: 'Co-PI' },
-    ],
-  },
-  'benthic-ddt-redistribution': {
-    shortTitle: 'Benthic DDT+ Accumulation and Redistribution',
-    content: 'benthic-ddt-accumulation-and-redistribution',
-    title: 'DDT+ accumulation and redistribution by benthic fauna',
-    projectSummary: 'Seafloor animals connect contaminated sediments with the wider marine food web. By examining pollutants in animal tissues alongside sediment conditions and community composition, this work investigates how benthic fauna accumulate DDT-related compounds, may redistribute them, and respond to the environments they inhabit.',
-    researchers: [
-      { name: 'Lisa Levin', profileUrl: 'https://scripps.ucsd.edu/profiles/llevin' },
-      { name: 'Carlos Neira', profileUrl: 'https://cneira.scrippsprofiles.ucsd.edu/' },
-    ],
-  },
-  'benthic-fauna-identification': {
-    shortTitle: 'Benthic Fauna Identification',
-    content: 'benthic-fauna-identification',
-    title: 'Benthic fauna identification at Dumpsites 1, 2, and control sites',
-    projectSummary: 'Detailed species identification and DNA sequencing document the diversity of seafloor life at Dumpsites 1 and 2 and nearby control sites, including species new to science. Preserved specimens and publicly accessible genetic records establish a lasting reference for tracking biodiversity and assessing future environmental change.',
-    researchers: [
-      { name: 'Greg Rouse', profileUrl: 'https://grouse.scrippsprofiles.ucsd.edu/' },
     ],
   },
   'ecosystem-seafood-safety': {

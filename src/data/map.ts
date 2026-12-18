@@ -1,6 +1,8 @@
 import type { StyleSpecification } from 'maplibre-gl';
 import { samplingConfig } from './sampling';
 
+// Temporarily disabled while the DEM Global Mosaic image service returns 503s.
+/*
 const reliefService = 'https://gis.ngdc.noaa.gov/arcgis/rest/services/DEM_mosaics/DEM_global_mosaic_hillshade/ImageServer';
 const reliefParameters = new URLSearchParams({
   bboxSR: '3857',
@@ -10,8 +12,9 @@ const reliefParameters = new URLSearchParams({
   renderingRule: JSON.stringify({ rasterFunction: 'ColorHillshade' }),
   f: 'image',
 });
+*/
 
-/** Public NOAA NCEI image service; no token required. */
+/** Public Esri Ocean basemap tiles; no token required. */
 const reliefStyle: StyleSpecification = {
   version: 8,
   sources: {
@@ -23,13 +26,15 @@ const reliefStyle: StyleSpecification = {
       type: 'geojson',
       data: `${import.meta.env.BASE_URL}data/disposal-sites/disposal-sites-sccwrp-1973.geojson`,
     },
+    /*
     'noaa-ncei-relief': {
       type: 'raster',
       tiles: [`${reliefService}/exportImage?bbox={bbox-epsg-3857}&${reliefParameters}`],
       tileSize: 512,
       attribution: '<a href="https://www.ncei.noaa.gov/products/bathymetry">NOAA NCEI</a>',
     },
-    'ocean-fallback': {
+    */
+    'esri-ocean': {
       type: 'raster',
       tiles: ['https://services.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Base/MapServer/tile/{z}/{y}/{x}'],
       tileSize: 256,
@@ -38,17 +43,18 @@ const reliefStyle: StyleSpecification = {
     },
   },
   layers: [
-    {
-      id: 'ocean-fallback',
-      type: 'raster',
-      source: 'ocean-fallback',
-      layout: { visibility: 'none' },
-      paint: { 'raster-fade-duration': 0 },
-    },
+    /*
     {
       id: 'noaa-ncei-relief',
       type: 'raster',
       source: 'noaa-ncei-relief',
+      paint: { 'raster-fade-duration': 0 },
+    },
+    */
+    {
+      id: 'esri-ocean',
+      type: 'raster',
+      source: 'esri-ocean',
       paint: { 'raster-fade-duration': 0 },
     },
     {

@@ -225,6 +225,20 @@ h1 { margin: 0; font-family: var(--font-serif); font-size: 1.75rem; font-weight:
   line-height: 1.65;
 }
 .subtab-content-placeholder { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
+.subtab-content-spinner {
+  width: 2rem;
+  height: 2rem;
+  border: 3px solid var(--border);
+  border-top-color: var(--text-secondary);
+  border-radius: 50%;
+  animation: subtab-content-spin 900ms linear infinite;
+}
+@keyframes subtab-content-spin {
+  to { transform: rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .subtab-content-spinner { animation: none; }
+}
 .subtab-content-body :is(p, ul, ol, blockquote) { max-width: 68ch; }
 .subtab-content-body :is(h2, h3, h4) { margin: 2rem 0 0.75rem; font-family: var(--font-sans); font-size: 1.25rem; font-weight: 600; line-height: 1.35; }
 .subtab-content-body :is(p, ul, ol, blockquote, figure) + :is(p, ul, ol, blockquote, figure) { margin-top: 1rem; }
